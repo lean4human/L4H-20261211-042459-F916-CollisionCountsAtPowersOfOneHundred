@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At mass one the inverse tangent of one is one quarter of pi, so the quotient is exactly four. Subtracting one gives the source initial count of three.",
+      "clause": "collision-count",
+      "conclusion": "The local Lean function takes the ceiling and then subtracts one, as the first formula line requires, yielding the integer number of contacts of both specified kinds.",
+      "definitions": "Inside the square root, division takes place after the mass has been coerced to a real number. The inverse tangent uses that square root, and the ceiling of the quotient is an integer.",
+      "dependencies": "The ceiling count is supplied directly by the OEIS formula. Mathlib provides the real and integer operations used to express it in the frozen declaration.",
+      "hypotheses": "The external model assumes a stationary unit block, an incoming block, a wall, and frictionless perfectly elastic motion. The source formula defines the count for those assumptions.",
+      "nonvacuity": "Every mass used by the target is positive. Its real reciprocal and square root are positive, and the inverse tangent is positive too, so the quotient uses a nonzero denominator.",
+      "quantifiers": "The source count is stated for positive integer mass indices. Every argument at which the Lean target evaluates its local function is positive since it is a natural power of one hundred.",
+      "scope_and_credit": "The model is described in the Comments section of the entry created by Peter Kagey. The first line of the Formula section supplies the rounding rule used here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero exponent compares the source initial value of three with the floor of pi. The exponent therefore begins at zero although the mass index begins at one.",
+      "clause": "universal-equality",
+      "conclusion": "The target is the universal affirmative equality asked about in the signed comment. A proof would show the equality at all exponents, and a single unequal comparison would refute it.",
+      "definitions": "The natural power of one hundred supplies the mass argument. The real power of ten scales pi, and the integer floor of that product is the linked decimal digit sequence.",
+      "dependencies": "The first digits of pi as given in the linked sequence are obtained by multiplying by the corresponding power of ten and taking the floor of the positive real result.",
+      "hypotheses": "The two integers use the same natural exponent. Positivity of the corresponding mass follows from the positive base, so the collision definition applies at every exponent.",
+      "nonvacuity": "The equality has no implication or extra side condition. For each exponent there is a specific, defined collision count and a specific decimal truncation to compare.",
+      "quantifiers": "The single Lean binder ranges over all natural exponents. Each exponent is used on both sides, including zero, and scales the retained decimal precision correspondingly.",
+      "scope_and_credit": "The signed September eighteenth comment by Jianing Song supplies this independent universal question. Grant Sanderson is credited for the cited discussion and an earliest proposer is unverified.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At exponent zero the upper endpoint is exactly four and is excluded. The interval has no integer, in agreement with both integer values being three.",
+      "clause": "open-interval",
+      "conclusion": "The ceiling less one is the greatest integer below the upper endpoint. It equals the lower endpoint’s floor exactly when no integer lies strictly between the two endpoints.",
+      "definitions": "The lower endpoint is pi times that power of ten. The upper endpoint is pi divided by the inverse tangent of its reciprocal, as the positive square root of the reciprocal squared mass is its reciprocal.",
+      "dependencies": "This formulation uses the square-root simplification at a positive squared mass, the bound for the inverse tangent of a positive argument, and the strict integer bound encoded by ceiling less one.",
+      "hypotheses": "The inverse tangent of the positive reciprocal is positive and strictly below that reciprocal. Hence the upper endpoint lies strictly above the lower endpoint.",
+      "nonvacuity": "The two endpoints define a nonempty open real interval at each exponent. Whether it contains an integer is the arithmetic condition represented by the Lean equality.",
+      "quantifiers": "For every nonnegative exponent, the corresponding power of ten is positive and its square is the tested mass. The interval equivalence is pointwise at each such exponent.",
+      "scope_and_credit": "Jianing Song states the open-interval equivalence in the same dated paragraph. The associated question about powers of ten in the linked sequence is another formulation of the same obligation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9129522aead8679433aad6e07f6740b0a754f130362c4286ed3d2ffc73f4e8c6",
+  "repository": "lean4human/L4H-20261211-042459-F916-CollisionCountsAtPowersOfOneHundred",
+  "reviewer_operation": "site-review-90m81W74P21FnTz06HONmfJYuwET0WlPu1hsqUDWG_o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The signed powers-of-one-hundred paragraph, its digit sequence link, the model paragraph, the starting index and the first formula line determine the complete question. The frozen definition preserves the ceiling less one and the target compares it with the floor of scaled pi at every natural exponent. The open-interval reading preserves strict endpoints and includes the zero exponent. The separate strict record conjecture concerns the consequences of a difference and is recorded under its own problem identifier.",
+  "source_digest": "f61403f4402cb7496cf3c44cdf1b5df7eb69c2151a2765bb4e72a86c0164b6ed",
+  "target_id": "proposition"
+}
