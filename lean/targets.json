@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-042459-F916-CollisionCountsAtPowersOfOneHundred",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ be the collision count defined below. Does\n$$a(100^j)=\\lfloor 10^j\\pi\\rfloor$$\nhold for every nonnegative integer $j$? The right-hand side is the integer formed by the leading digit of $\\pi$ followed by its first $j$ digits after the decimal point, as in OEIS A011545.",
+          "title": "Collision counts at powers of one hundred and the digits of pi",
+          "value": "The question asks whether elastic collisions give the decimal truncation of pi at every precision when the mass ratio is the corresponding power of one hundred."
+        },
+        "zh": {
+          "statement": "设 $a(n)$ 为下文定义的碰撞次数。对每个非负整数 $j$，是否都有\n$$a(100^j)=\\lfloor 10^j\\pi\\rfloor\\,?$$\n右端是由 $\\pi$ 的整数位和小数点后的前 $j$ 位依次拼成的整数，对应 OEIS A011545。",
+          "title": "质量为一百的幂时的滑块碰撞次数与圆周率数字",
+          "value": "本题问质量比取相应的一百的幂时，弹性碰撞总次数是否在任意精度下都能给出圆周率的十进制截断值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jianing Song"
+        ],
+        "locator": "In the Comments section of OEIS A331859, see the note signed by Jianing Song on 18 September 2025, in the paragraph on powers of one hundred. The Formula section gives the collision count.",
+        "path": "README.md",
+        "prior_credit": "Jianing Song signed the dated note that records the open question. Peter Kagey created the sequence entry. The note cites a 2025 video discussion by Grant Sanderson. The earliest proposer and proposal date remain unverified.",
+        "revision": "54150651b8e91f5b42a36951e47e04b14b95ba9e",
+        "sha256": "f61403f4402cb7496cf3c44cdf1b5df7eb69c2151a2765bb4e72a86c0164b6ed"
+      },
+      "state": "preparing",
+      "target_digest": "a17701ce0ab1cc88d77b749b74c0520dd252c2d793d0073541525b62f7b786d5"
+    }
+  }
 }
