@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$, the OEIS entry gives the closed formula\n$$a(n)=\\left\\lceil\\frac{\\pi}{\\arctan\\!\\left(\\sqrt{1/n}\\right)}\\right\\rceil-1.$$",
+      "id": "collision-count",
+      "lean_fragment": "  let collisionCount : ℕ → ℤ := fun n =>\n    ⌈Real.pi / Real.arctan (Real.sqrt (1 / (n : ℝ)))⌉ - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ be the collision count defined below. Does\n$$a(100^j)=\\lfloor 10^j\\pi\\rfloor$$\nhold for every nonnegative integer $j$? The right-hand side is the integer formed by the leading digit of $\\pi$ followed by its first $j$ digits after the decimal point, as in OEIS A011545.",
+      "id": "universal-equality",
+      "lean_fragment": "∀ j : ℕ, collisionCount (100 ^ j) = ⌊(10 : ℝ) ^ j * Real.pi⌋",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the frictionless, perfectly elastic model, a block of mass $n$ moves toward a stationary block of mass one, with a wall on the far side of the stationary block. The total counts collisions between the two blocks and between the unit-mass block and the wall. Equivalently, for every nonnegative integer $j$, set $m=10^j$ and ask whether the open interval\n$$\\left(m\\pi,\\,\\frac{\\pi}{\\arctan(1/m)}\\right)$$\ncontains no integer.",
+      "id": "open-interval",
+      "lean_fragment": "  let collisionCount : ℕ → ℤ := fun n =>\n    ⌈Real.pi / Real.arctan (Real.sqrt (1 / (n : ℝ)))⌉ - 1\n  ∀ j : ℕ, collisionCount (100 ^ j) = ⌊(10 : ℝ) ^ j * Real.pi⌋",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-54150651b8e91f5b42a36951e47e04b14b95ba9e",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for equality of two integers at every nonnegative exponent. It uses the ceiling of pi divided by the inverse tangent of the square root of the reciprocal mass, then subtracts one. It compares that count with the floor of pi scaled by the corresponding power of ten.",
+      "credit": "Jianing Song records the open question in a signed comment dated September eighteenth, twenty twenty-five, on the OEIS entry created by Peter Kagey. The comment points to Grant Sanderson’s video discussion. The earliest proposer and date remain unverified.",
+      "motivation": "The elastic block model produces the first several decimal truncations of pi through collision counts. The question asks whether choosing each successive power of one hundred as the mass ratio produces the corresponding truncation at every precision.",
+      "statement": "Let $a(n)$ be the collision count defined below. Does\n$$a(100^j)=\\lfloor 10^j\\pi\\rfloor$$\nhold for every nonnegative integer $j$? The right-hand side is the integer formed by the leading digit of $\\pi$ followed by its first $j$ digits after the decimal point, as in OEIS A011545.",
+      "title": "Collision counts at powers of one hundred and the digits of pi"
+    },
+    "zh": {
+      "contribution": "冻结目标要求对每个非负整数指数比较两个整数。先对质量倒数开平方并取反正切，用圆周率除以所得角度，向上取整后减一得到碰撞总次数。右端将圆周率乘以十的对应次幂后向下取整。",
+      "credit": "Jianing Song 于二〇二五年九月十八日在 Peter Kagey 创建的整数数列在线百科全书条目上署名记录此问。按语指向 Grant Sanderson 的视频讨论。首提者与首提时间仍待考证。",
+      "motivation": "弹性滑块模型的碰撞次数在若干精度下给出圆周率的十进制截断值。原题问质量比依次取一百的各次幂时，碰撞次数是否在每一精度下都给出对应的截断值。",
+      "statement": "设 $a(n)$ 为下文定义的碰撞次数。对每个非负整数 $j$，是否都有\n$$a(100^j)=\\lfloor 10^j\\pi\\rfloor\\,?$$\n右端是由 $\\pi$ 的整数位和小数点后的前 $j$ 位依次拼成的整数，对应 OEIS A011545。",
+      "title": "质量为一百的幂时的滑块碰撞次数与圆周率数字"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-042459-F916-CollisionCountsAtPowersOfOneHundred",
+  "review_scope": {
+    "boundary_cases": "At exponent zero the mass index is one, the upper interval endpoint is four, and the open interval from pi to four contains no integer. The ceiling less one gives three, which also is the floor of pi.",
+    "correspondence": {
+      "conclusion": "The positive proposition to prove or refute is that the count at one hundred raised to any nonnegative integer exponent equals the truncation obtained using the same exponent on ten.",
+      "correspondence": "A ceiling less one is the greatest integer strictly below the upper endpoint. The lower endpoint is strictly smaller. Its floor already lies below the upper endpoint, so the two integer values agree exactly when the intervening open interval contains no integer.",
+      "definitions": "The source ceiling formula defines an integer count from real reciprocal, square root, inverse tangent and division. The linked digit sequence agrees with the integer floor after scaling pi by the matching power of ten.",
+      "hypotheses": "The source models a frictionless block moving toward a stationary unit block with a wall beyond it and perfectly elastic collisions. The count includes block contacts and contacts between the unit block and the wall. The frozen target uses the source formula under that model.",
+      "reviewer": "site-review-90m81W74P21FnTz06HONmfJYuwET0WlPu1hsqUDWG_o",
+      "scope": "The signed powers question and its digit-sequence and interval formulations belong to the same entry. The strict record conjecture in the following comments is separately numbered and has a separate verified solution.",
+      "source_statement": "The signed comment in the powers-of-one-hundred paragraph asks if the collision count always equals the associated decimal truncation of pi and gives an open-interval restatement."
+    },
+    "dependencies": "The frozen target uses Mathlib for the real square root, inverse tangent, pi, floor and ceiling. The source formula is built into the target. The source correspondence uses the usual decimal floor identity and the strict-endpoint meaning of ceiling less one.",
+    "domains": "The quantified exponent and the input are natural numbers. Every power of one hundred is a positive mass index. Division, square root, inverse tangent and pi use the real numbers. Rounding and the final equality use integers.",
+    "nonvacuity": "Every natural exponent produces a positive mass and a positive angle. The equality is a direct comparison at each exponent and has no antecedent that could make it vacuous.",
+    "preparer": "site-publication-54150651b8e91f5b42a36951e47e04b14b95ba9e",
+    "reviewer": "site-review-90m81W74P21FnTz06HONmfJYuwET0WlPu1hsqUDWG_o",
+    "source_sha256": "f61403f4402cb7496cf3c44cdf1b5df7eb69c2151a2765bb4e72a86c0164b6ed",
+    "target_digest": "a17701ce0ab1cc88d77b749b74c0520dd252c2d793d0073541525b62f7b786d5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jianing Song"
+    ],
+    "locator": "In the Comments section of OEIS A331859, see the note signed by Jianing Song on 18 September 2025, in the paragraph on powers of one hundred. The Formula section gives the collision count.",
+    "path": "README.md",
+    "prior_credit": "Jianing Song signed the dated note that records the open question. Peter Kagey created the sequence entry. The note cites a 2025 video discussion by Grant Sanderson. The earliest proposer and proposal date remain unverified.",
+    "revision": "54150651b8e91f5b42a36951e47e04b14b95ba9e",
+    "sha256": "f61403f4402cb7496cf3c44cdf1b5df7eb69c2151a2765bb4e72a86c0164b6ed"
+  },
+  "source_digest": "f61403f4402cb7496cf3c44cdf1b5df7eb69c2151a2765bb4e72a86c0164b6ed",
+  "sources": {
+    "README.md": {
+      "sha256": "f61403f4402cb7496cf3c44cdf1b5df7eb69c2151a2765bb4e72a86c0164b6ed"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let collisionCount : ℕ → ℤ := fun n =>\n    ⌈Real.pi / Real.arctan (Real.sqrt (1 / (n : ℝ)))⌉ - 1\n  ∀ j : ℕ, collisionCount (100 ^ j) = ⌊(10 : ℝ) ^ j * Real.pi⌋\n",
+    "state": "preparing",
+    "target_digest": "a17701ce0ab1cc88d77b749b74c0520dd252c2d793d0073541525b62f7b786d5"
+  },
+  "target_id": "proposition"
+}

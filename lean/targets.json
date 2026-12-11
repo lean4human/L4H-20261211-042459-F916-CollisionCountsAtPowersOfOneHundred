@@ -24,6 +24,30 @@
           "value": "本题问质量比取相应的一百的幂时，弹性碰撞总次数是否在任意精度下都能给出圆周率的十进制截断值。"
         }
       },
+      "review": {
+        "boundary_cases": "At exponent zero the mass index is one, the upper interval endpoint is four, and the open interval from pi to four contains no integer. The ceiling less one gives three, which also is the floor of pi.",
+        "correspondence": {
+          "conclusion": "The positive proposition to prove or refute is that the count at one hundred raised to any nonnegative integer exponent equals the truncation obtained using the same exponent on ten.",
+          "correspondence": "A ceiling less one is the greatest integer strictly below the upper endpoint. The lower endpoint is strictly smaller. Its floor already lies below the upper endpoint, so the two integer values agree exactly when the intervening open interval contains no integer.",
+          "definitions": "The source ceiling formula defines an integer count from real reciprocal, square root, inverse tangent and division. The linked digit sequence agrees with the integer floor after scaling pi by the matching power of ten.",
+          "hypotheses": "The source models a frictionless block moving toward a stationary unit block with a wall beyond it and perfectly elastic collisions. The count includes block contacts and contacts between the unit block and the wall. The frozen target uses the source formula under that model.",
+          "reviewer": "site-review-90m81W74P21FnTz06HONmfJYuwET0WlPu1hsqUDWG_o",
+          "scope": "The signed powers question and its digit-sequence and interval formulations belong to the same entry. The strict record conjecture in the following comments is separately numbered and has a separate verified solution.",
+          "source_statement": "The signed comment in the powers-of-one-hundred paragraph asks if the collision count always equals the associated decimal truncation of pi and gives an open-interval restatement."
+        },
+        "dependencies": "The frozen target uses Mathlib for the real square root, inverse tangent, pi, floor and ceiling. The source formula is built into the target. The source correspondence uses the usual decimal floor identity and the strict-endpoint meaning of ceiling less one.",
+        "domains": "The quantified exponent and the input are natural numbers. Every power of one hundred is a positive mass index. Division, square root, inverse tangent and pi use the real numbers. Rounding and the final equality use integers.",
+        "evidence": {
+          "audit_sha256": "dfe3e30fc5d0b1d4695f57ec40f8649079292b0d2ee10af71fe80e59ec9ae4fc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9129522aead8679433aad6e07f6740b0a754f130362c4286ed3d2ffc73f4e8c6"
+        },
+        "nonvacuity": "Every natural exponent produces a positive mass and a positive angle. The equality is a direct comparison at each exponent and has no antecedent that could make it vacuous.",
+        "preparer": "site-publication-54150651b8e91f5b42a36951e47e04b14b95ba9e",
+        "reviewer": "site-review-90m81W74P21FnTz06HONmfJYuwET0WlPu1hsqUDWG_o",
+        "source_sha256": "f61403f4402cb7496cf3c44cdf1b5df7eb69c2151a2765bb4e72a86c0164b6ed",
+        "target_digest": "a17701ce0ab1cc88d77b749b74c0520dd252c2d793d0073541525b62f7b786d5"
+      },
       "source": {
         "authors": [
           "Jianing Song"
@@ -34,7 +58,7 @@
         "revision": "54150651b8e91f5b42a36951e47e04b14b95ba9e",
         "sha256": "f61403f4402cb7496cf3c44cdf1b5df7eb69c2151a2765bb4e72a86c0164b6ed"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a17701ce0ab1cc88d77b749b74c0520dd252c2d793d0073541525b62f7b786d5"
     }
   }
